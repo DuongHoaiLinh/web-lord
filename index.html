@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>ShareVid_by_DngLinh</title>
+		<style>
+			body{
+				background-image: 
+					linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+					url("vid.jpg");
+				background-size: cover;
+				background-position: center;
+				background-repeat: no-repeat;
+				height: 100vh;
+				font-family: Roboto, Arial;
+				color: white;
+			}
+
+			.container{
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.input{
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+			}
+
+			h2{
+				font-size: 30px;
+			}
+
+			span{
+				font-family: cursive;
+			}
+
+			.error{
+				font-size: 40px;
+			}
+
+			.name{
+				background-color: rgba(80, 80, 80, 0.7);
+				border: none;
+				border-radius: 5px;
+				padding: 15px;
+				color: white;
+				font-family: cursive;
+			}
+
+			.name:focus{
+				outline: none;
+			}
+
+			.check-button{
+				background-color: rgba(250,250,250, 0.6);
+				border: none;
+				border-radius: 5px;
+				padding: 15px;
+				font-weight: bold;
+				font-size: 15px;
+				cursor: pointer;
+				color: rgb(0, 0, 0);
+				transition: all 0.2s ease;
+			}
+
+			.check-button:hover{
+				transform: scale(0.9);
+				background-color: rgba(250,250,250, 0.75);
+			}
+
+			.check-button:active{
+				background-color: rgba(250,250,250, 1);
+			}
+
+			.video{
+				display: none;
+				margin: 50px;
+			}
+
+			@media (max-width: 1024px) {
+				.container {
+					flex-direction: column;
+					text-align: center;
+					gap: 20px;
+				}
+
+				.video {
+					max-width: 90%;
+					margin: 0 auto;
+				}
+
+				.name, .check-button {
+					width: 100%;
+				}
+			}
+
+			@media (max-width: 480px) {
+				h2 {
+					font-size: 22px;
+				}
+
+				.name {
+					font-size: 14px;
+					padding: 12px;
+				}
+
+				.check-button {
+					font-size: 14px;
+					padding: 12px;
+				}
+
+				.error {
+					font-size: 18px;
+				}
+			}
+
+
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="input">
+				<h2>Nhập <span>"Mai Thuong"</span> để xem video</h2>
+				<div>
+					<input type="text" class="name" placeholder="Vui lòng nhập tên">
+
+					<button class="check-button" onclick="check()">Tiếp tục</button>
+				</div>
+				<p class="error" id="error"></p>
+			</div>
+
+			<div class="video">
+				<video width="320" controls>
+					<source src="vid.mp4" type="video/mp4">
+				</video>
+
+			</div>
+		</div>
+
+		<script>
+			function check() {
+				let name = document.getElementsByClassName("name")[0].value.trim().toLowerCase();
+				let error = document.getElementsByClassName("error")[0];
+				let video = document.getElementsByClassName("video")[0];
+
+				if (name === "mai thuong") {
+					error.textContent = "";
+					video.style.display = "block";				
+				} else {
+					error.textContent = "Mắt m có đui không \u{1F642}";
+					alert('Nhập lại đi má!');
+					video.style.display = "none";
+				}
+			}
+		</script>
+
+	</body>
+</html>
